@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heartfelt Choices - You've Got This!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff5f7 0%, #f0f9ff 100%);
+            color: #555;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(255, 150, 200, 0.15);
+            overflow: hidden;
+            padding: 30px;
+            position: relative;
+            border: 1px solid rgba(255, 200, 220, 0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #ffb6d9;
+        }
+        
+        .header h1 {
+            color: #ff66a3;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 0px rgba(255, 182, 217, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #777;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .message-box {
+            flex: 1;
+            min-width: 300px;
+            background: #fff9fc;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 6px solid #ffb6d9;
+            box-shadow: 0 5px 15px rgba(255, 182, 217, 0.1);
+        }
+        
+        .message-box h2 {
+            color: #ff66a3;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .message-box p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        
+        .interactive-box {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .bubble-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .bubble {
+            background: #ffebf3;
+            border-radius: 50px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #ffcce0;
+            font-weight: 500;
+            color: #cc5588;
+            user-select: none;
+        }
+        
+        .bubble:hover {
+            background: #ff66a3;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 7px 15px rgba(255, 102, 163, 0.3);
+        }
+        
+        .bubble.popped {
+            transform: scale(0);
+            opacity: 0;
+        }
+        
+        .heart-display {
+            width: 200px;
+            height: 200px;
+            background: #ffebf3;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            border: 3px dashed #ffb6d9;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .heart {
+            font-size: 70px;
+            color: #ff66a3;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .heart-counter {
+            position: absolute;
+            bottom: 15px;
+            font-size: 1.2rem;
+            color: #ff66a3;
+            font-weight: bold;
+        }
+        
+        .affirmation-box {
+            width: 100%;
+            background: linear-gradient(135deg, #ffebf3, #fff0f7);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+            border: 2px solid #ffcce0;
+        }
+        
+        .affirmation-text {
+            font-size: 1.3rem;
+            color: #cc5588;
+            font-weight: 600;
+            font-style: italic;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+        
+        .new-affirmation {
+            background: #ff66a3;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        
+        .new-affirmation:hover {
+            background: #e05592;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 102, 163, 0.4);
+        }
+        
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 2px dashed #ffb6d9;
+            color: #999;
+            font-size: 0.95rem;
+        }
+        
+        .cute-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            font-size: 1.5rem;
+            color: #ff99c8;
+        }
+        
+        .reminder {
+            background: #f0f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #a6d8ff;
+        }
+        
+        .reminder h3 {
+            color: #66b3ff;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .main-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-heart"></i> Ohh! Hard Choices</h1>
+            <p>Making choices that u won't maybe regret later can be frustrating, but but but remember: vese bhi hame koi war nhi ladni so I guess it's okay to choose what u feel the exact moment with just a good mindset.</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="message-box">
+                <h2><i class="fas fa-hands-helping"></i> A Little Note For You</h2>
+                <p>So Atharva, I just know that you have solution for everything that comes in front of you, I know it for sure!! So while making choices u just know what to choose. It's completely normal to feel irritated and overwhelmed.</p>
+                <p>Remember that if koi wrong decision bhi liya toh it's absolutely fine. I am always there I will help you sort out things. The fact that you're facing difficult choices means you care deeply about the outcome....and that says wonderful things about you.</p>
+                <p>Be kind to yourself! You don't have to have all the answers right now, and it's perfectly fine to take time and react. And i believe in you!</p>
+                
+                <div class="reminder">
+                    <h3><i class="fas fa-lightbulb"></i> Gentle Reminder</h3>
+                    <p>Your worth isn't determined by making perfect choices. It's okay to make mistakes, they're just lessons in disguise. Yet make sure it's for good!</p>
+                </div>
+            </div>
+            
+            <div class="interactive-box">
+                <h2><i class="fas fa-magic"></i> Release The Frustration</h2>
+                <p>Click on the bubbles to pop them and release some irritation!</p>
+                
+                <div class="bubble-container" id="bubbleContainer">
+                    <!-- Bubbles will be generated by JavaScript -->
+                </div>
+                
+                <div class="heart-display">
+                    <div class="heart">❤️</div>
+                    <div class="heart-counter">Hearts: <span id="heartCount">0</span></div>
+                </div>
+                
+                <p>Collect hearts by popping bubbles! Each heart represents a bit of faith and support sent your way.</p>
+            </div>
+        </div>
+        
+        <div class="affirmation-box">
+            <h2><i class="fas fa-star"></i> Daily Affirmation</h2>
+            <div class="affirmation-text" id="affirmation">
+                I trust myself to make the best decisions I can with the information I have.
+            </div>
+            <button class="new-affirmation" id="newAffirmationBtn">
+                <i class="fas fa-sync-alt"></i> New Affirmation
+            </button>
+        </div>
+        
+        <div class="cute-icons">
+            <i class="fas fa-cloud-sun"></i>
+            <i class="fas fa-butterfly"></i>
+            <i class="fas fa-feather-alt"></i>
+            <i class="fas fa-cookie-bite"></i>
+            <i class="fas fa-mug-hot"></i>
+        </div>
+        
+        <div class="footer">
+            <p>Made with <i class="fas fa-heart" style="color: #ff66a3;"></i> for someone special!</p>
+            <p>Remember: This phase is temporary, but your strength is lasting.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Bubble creation and popping
+            const bubbleContainer = document.getElementById('bubbleContainer');
+            const heartCountElement = document.getElementById('heartCount');
+            let heartCount = 0;
+            
+            // Create frustration bubbles
+            const bubbleTexts = [
+                "Ugh, decisions!", "So frustrating!", "This is hard!", "I'm tired!", 
+                "Why so difficult?", "Overwhelmed!", "Can't decide!", "So many options!",
+                "Brain is full!", "Need a break!", "So confusing!", "What if I'm wrong?",
+                "Go away!", "I am free!", "I can do it!", "Everything better than everyone!"
+            ];
+            
+            bubbleTexts.forEach(text => {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.textContent = text;
+                bubbleContainer.appendChild(bubble);
+                
+                bubble.addEventListener('click', function() {
+                    if (this.classList.contains('popped')) return;
+                    
+                    // Pop animation
+                    this.classList.add('popped');
+                    
+                    // Add a heart
+                    heartCount++;
+                    heartCountElement.textContent = heartCount;
+                    
+                    // Create a floating heart animation
+                    createFloatingHeart(this.getBoundingClientRect());
+                    
+                    // Play a subtle pop sound (using oscillator for browser compatibility)
+                    playPopSound();
+                    
+                    // Remove bubble after animation
+                    setTimeout(() => {
+                        this.style.display = 'none';
+                    }, 300);
+                });
+            });
+            
+            // Floating heart animation
+            function createFloatingHeart(position) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = position.left + 'px';
+                heart.style.top = position.top + 'px';
+                heart.style.fontSize = '20px';
+                heart.style.zIndex = '1000';
+                heart.style.pointerEvents = 'none';
+                heart.style.opacity = '1';
+                heart.style.transition = 'all 0.8s ease-out';
+                
+                document.body.appendChild(heart);
+                
+                // Animate the heart
+                setTimeout(() => {
+                    heart.style.transform = 'translateY(-50px)';
+                    heart.style.opacity = '0';
+                }, 10);
+                
+                // Remove heart after animation
+                setTimeout(() => {
+                    document.body.removeChild(heart);
+                }, 1000);
+            }
+            
+            // Simple sound effect using Web Audio API
+            function playPopSound() {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 523.25; // C5 note
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.2);
+                } catch (e) {
+                    console.log("Audio context not supported");
+                }
+            }
+            
+            // Affirmations
+            const affirmations = [
+                "I give myself permission to take time with important decisions.",
+                "I trust myself to make the best decisions I can.",
+                "I am capable of resolve difficult choices with grace and wisdom.",
+                "My intuition guides me toward what is right for me.",
+                "Every decision I make moves me forward.",
+                "I release the need for perfection in my decision-making.",
+                "I am stronger than any challenge I face.",
+                "My past decisions have brought me to where I am today.",
+                "I embrace uncertainty as an opportunity for growth.",
+                "I am patient with myself as I work through difficult choices.",
+                "My heart and mind work together to guide me.",
+                "I am worthy of good outcomes, no matter what I choose."
+            ];
+            
+            const affirmationElement = document.getElementById('affirmation');
+            const newAffirmationBtn = document.getElementById('newAffirmationBtn');
+            
+            newAffirmationBtn.addEventListener('click', function() {
+                // Disable button temporarily to prevent spamming
+                this.disabled = true;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+                
+                // Fade out current affirmation
+                affirmationElement.style.opacity = '0.5';
+                affirmationElement.style.transition = 'opacity 0.3s';
+                
+                setTimeout(() => {
+                    // Get random affirmation
+                    const randomIndex = Math.floor(Math.random() * affirmations.length);
+                    affirmationElement.textContent = affirmations[randomIndex];
+                    
+                    // Fade in new affirmation
+                    affirmationElement.style.opacity = '1';
+                    
+                    // Re-enable button
+                    this.disabled = false;
+                    this.innerHTML = '<i class="fas fa-sync-alt"></i> New Affirmation';
+                }, 400);
+            });
+            
+            // Make heart beat faster when hovering
+            const heartElement = document.querySelector('.heart');
+            heartElement.addEventListener('mouseenter', function() {
+                this.style.animationDuration = '0.8s';
+            });
+            
+            heartElement.addEventListener('mouseleave', function() {
+                this.style.animationDuration = '1.5s';
+            });
+            
+            // Add some initial hearts
+            setTimeout(() => {
+                heartCount = 3;
+                heartCountElement.textContent = heartCount;
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
